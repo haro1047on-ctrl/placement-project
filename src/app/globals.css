@@ -421,8 +421,6 @@ table.ledger th[aria-sort] .sort-btn { color: var(--teal-deep); }
 .login-card { border: 2px solid var(--ink); background: var(--paper-raised); padding: 1.8rem; box-shadow: 8px 8px 0 var(--paper-deep); }
 .login-card h2 { font-family: var(--serif); margin: 0 0 0.4rem; font-size: 1.6rem; }
 .login-card .field { margin-bottom: 1.1rem; }
-.demo-hint { border-top: 1px solid var(--line-strong); margin-top: 1.4rem; padding-top: 1rem; font-size: 0.9rem; color: var(--muted); }
-.demo-hint code { font-family: var(--mono); background: var(--paper-deep); padding: 0.08rem 0.4rem; color: var(--ink); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {

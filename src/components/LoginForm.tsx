@@ -81,14 +81,6 @@ export default function LoginForm() {
       <button type="submit" className="btn" disabled={busy} style={{ width: "100%" }}>
         {busy ? "Signing in…" : "Sign in"}
       </button>
-      <div className="demo-hint">
-        <strong>Local demo accounts</strong> (only outside production — set real
-        passwords in the environment before deploying):
-        <br />
-        Administrator: <code>admin</code> / <code>admin123</code>
-        <br />
-        Viewer: <code>viewer</code> / <code>viewer123</code>
-      </div>
     </form>
   );
 }
