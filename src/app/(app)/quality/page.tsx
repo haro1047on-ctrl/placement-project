@@ -17,7 +17,7 @@ export default async function QualityPage() {
         number="03"
         kicker="Quality Queue"
         title="Worst problems first"
-        easyWords="Every open issue in one queue, most serious at the top. Select a batch, work through it, and jump straight to each record to fix it. Nothing here is hidden — if it is wrong, it is listed."
+        subtitle="Every open issue, most serious first."
       />
 
       <p className="sub-note" aria-live="polite">
@@ -26,16 +26,14 @@ export default async function QualityPage() {
         {open.total > open.rows.length
           ? ` — showing the first ${fmtNum(open.rows.length)}; fix these and reload for the next batch.`
           : "."}{" "}
-        The rules behind each issue are explained in the{" "}
-        <Link href="/rules">Rules Register</Link>.
+ See the <Link href="/rules">Rules Register</Link>.
       </p>
 
       <QualityQueue entries={open.rows} />
 
       <h2 className="sub-head">Records currently failing checks</h2>
       <p className="sub-note">
-        A live sample from the register itself — {fmtNum(flagged.total)} record
-        {flagged.total === 1 ? "" : "s"} need attention in total.{" "}
+        {fmtNum(flagged.total)} record{flagged.total === 1 ? "" : "s"} need attention.{" "}
         <Link href="/records?quality=attention">Open the full list →</Link>
       </p>
       {flagged.rows.length === 0 ? (

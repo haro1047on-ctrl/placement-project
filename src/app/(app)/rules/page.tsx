@@ -15,7 +15,7 @@ export default async function RulesPage() {
         number="04"
         kicker="Rules Register"
         title="Eight rules, in plain English"
-        easyWords="These are the checks every record must pass. Each rule says what it checks, why it matters, the placement month it came from, and how many records pass or fail right now. Click a rule to see the records it flags."
+        subtitle="The eight checks every record must pass, with live pass/fail counts."
       />
 
       <div className="rules-register">
@@ -48,7 +48,6 @@ export default async function RulesPage() {
                     Live counts load with the register
                   </span>
                 )}
-                <span className="rule-month">Learned · {live?.month ?? rule.month}</span>
                 <span className="rule-go">{rule.filterLabel} →</span>
               </span>
             </Link>
@@ -56,23 +55,9 @@ export default async function RulesPage() {
         })}
       </div>
 
-      <section className="method-note" aria-labelledby="rules-method">
-        <h3 id="rules-method">How to read this register</h3>
-        <div>
-          <p>
-            A record is <strong>clean</strong> when it passes rules R1–R7; rule
-            R8 (source-checked) is a process control tracked separately. Failing
-            one of R1–R7 is enough to
-            join the <Link href="/quality">Quality Queue</Link> — that strictness is
-            deliberate, because one missing email is enough to lose a reply.
-          </p>
-          <p>
-            The pass and fail counts are live. Fix a record, come back here, and the
-            numbers have moved. That is the difference between hoping data is good
-            and knowing.
-          </p>
-        </div>
-      </section>
+      <p className="sub-note" style={{ marginTop: "1.6rem" }}>
+        Clean = passes R1–R7. R8 is a process control, tracked separately.
+      </p>
     </>
   );
 }

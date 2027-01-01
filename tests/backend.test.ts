@@ -85,7 +85,7 @@ test("rules register reports pass/fail per rule R1-R8", async () => {
   assert.equal(rules.length, 8);
   for (const rule of rules) {
     assert.equal(rule.pass + rule.fail, 2500, `${rule.id} pass+fail`);
-    assert.ok(rule.why.length > 0 && rule.month.length > 0);
+    assert.ok(rule.why.length > 0);
   }
 });
 
@@ -110,7 +110,7 @@ test("viewer masking is enforced server-side", async () => {
   }
   const asAdmin = await listRecords({ page: 1, pageSize: 50 }, "administrator");
   assert.ok(asAdmin.rows.some((r) => r.email.includes("@") && !r.email.includes("•")));
-  assert.equal(maskEmail("maria@example.com"), "m•••@example.com");
+  assert.equal(maskEmail("amelia@example.com"), "a•••@example.com");
   assert.ok(maskPhone("07700 900123").endsWith("123"));
   const detail = await getRecord(asAdmin.rows[0].id, "viewer");
   if (detail.email) assert.ok(detail.email.includes("•"));
@@ -162,7 +162,7 @@ function uniqueValidRecord(): CompanyRecord {
     email: "zztest.unique@example.com", phone, area: base.area,
     postcodeDistrict: base.postcodeDistrict || "SR1", status: "New",
     priority: "Medium", sourceChannel: "Email", dateReceived: "2026-12-01",
-    lastUpdated: "2026-12-01", assignedTo: "Maria Ajmal", documentRef: "",
+    lastUpdated: "2026-12-01", assignedTo: "A. Rahman", documentRef: "",
     sourceChecked: false, sourceCheckedDate: "", confidentiality: "Internal",
     nextAction: "Review and reply", notes: "Backend test record.",
   };
@@ -213,8 +213,8 @@ test("create + import + reset round-trip", async () => {
   assert.ok(importPhone);
   const csv = [
     header,
-    `"Import, Test Person",${good.category},import.test@example.com,${importPhone},${good.area},${good.postcodeDistrict},New,2026-12-02,2026-12-02,Maria Ajmal,Review and reply,true`,
-    `Broken Row,${good.category},,${importPhone},${good.area},${good.postcodeDistrict},New,2026-12-02,2026-12-02,Maria Ajmal,Review and reply,true`,
+    `"Import, Test Person",${good.category},import.test@example.com,${importPhone},${good.area},${good.postcodeDistrict},New,2026-12-02,2026-12-02,A. Rahman,Review and reply,true`,
+    `Broken Row,${good.category},,${importPhone},${good.area},${good.postcodeDistrict},New,2026-12-02,2026-12-02,A. Rahman,Review and reply,true`,
   ].join("\n");
   const report = await importCsv(csv, admin);
   assert.equal(report.imported, 1, `valid quoted-field row imported: ${JSON.stringify(report)}`);

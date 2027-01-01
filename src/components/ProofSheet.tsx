@@ -20,13 +20,13 @@ export const SPECIMEN: CompanyRecord = {
   sourceChannel: "Email",
   dateReceived: "2026-10-14",
   lastUpdated: "2026-10-15",
-  assignedTo: "M. Ajmal",
+  assignedTo: "A. Rahman",
   documentRef: "DOC-SPECIMEN",
   sourceChecked: true,
   sourceCheckedDate: "2026-10-15",
   confidentiality: "Internal",
   nextAction: "Request missing email",
-  notes: "Specimen shown when no live flagged record is available.",
+  notes: "Specimen record.",
 };
 
 export default function ProofSheet({
@@ -98,15 +98,14 @@ export default function ProofSheet({
       <figcaption className="proof-foot">
         {live ? (
           <>
-            A real flagged record from the register, exactly as the checks see it.{" "}
+            A flagged record from the register.{" "}
             <Link href={`/records/${encodeURIComponent(record.id)}`}>
               Open this record and fix it →
             </Link>
           </>
         ) : (
           <>
-            Specimen proof sheet — sign in with live data to see a flagged record
-            from the register itself.{" "}
+            Specimen record.{" "}
             <Link href="/records?quality=attention">See records needing attention →</Link>
           </>
         )}

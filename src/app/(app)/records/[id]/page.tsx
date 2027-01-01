@@ -44,11 +44,10 @@ export default async function RecordDetailPage({
       <div className="section-head">
         <p className="kicker">Section 02 · Records · {record.id}</p>
         <h1>{record.contactName || record.id}</h1>
-        <p className="easy-words">
-          <span className="easy-label">In easy words</span>
+        <p className="subtitle">
           {issues.length === 0
-            ? "This record passes every check and has been compared with its source. It can be trusted."
-            : `This record has ${issues.length} problem${issues.length === 1 ? "" : "s"} to fix, named below. Fix ${issues.length === 1 ? "it" : "them"}, confirm the source-check, and save.`}
+            ? "Passes every check."
+            : `${issues.length} problem${issues.length === 1 ? "" : "s"} to fix.`}
         </p>
         <div className="btn-row" style={{ marginTop: "1.2rem" }}>
           <Link className="btn secondary small" href="/records">← Back to the register</Link>
@@ -59,7 +58,7 @@ export default async function RecordDetailPage({
 
       <div className="detail-grid">
         <section aria-labelledby="all-fields">
-          <h2 className="sub-head" id="all-fields" style={{ marginTop: 0 }}>Every field, as held</h2>
+          <h2 className="sub-head" id="all-fields" style={{ marginTop: 0 }}>Record fields</h2>
           <dl className="field-register">
             {RECORD_FIELDS.map((f) => (
               <div className="fr-row" key={f.key}>
@@ -84,10 +83,7 @@ export default async function RecordDetailPage({
             {issues.length === 0 ? (
               <div className="all-clear">
                 <strong>All checks passed.</strong>
-                <p style={{ margin: "0.3rem 0 0" }}>
-                  Rules R1–R7 are satisfied, so it counts as clean in the quality
-                  score, and rule R8 confirms it was checked against source.
-                </p>
+
               </div>
             ) : (
               <ul className="issue-list">
@@ -110,10 +106,7 @@ export default async function RecordDetailPage({
             <h2 className="sub-head" id="linked-docs">Linked documents</h2>
             {documents.length === 0 ? (
               <p className="sub-note">
-                No documents are linked to this record yet
-                {record.documentRef ? ` (reference ${record.documentRef} is held on the record)` : ""}.
-                Every record should show its evidence — browse the{" "}
-                <Link href="/atlas?dataset=documents">Documents Register</Link>.
+                No linked documents. <Link href="/atlas?dataset=documents">Documents Register</Link>.
               </p>
             ) : (
               <div className="table-scroll">
@@ -171,9 +164,7 @@ export default async function RecordDetailPage({
         {isAdmin ? (
           <>
             <p className="sub-note">
-              Correct the fields against the source document. Validation runs as you
-              save, the server checks again, and the three-point source-check must be
-              confirmed every time.
+              Validation runs on save; source-check confirmation is required.
             </p>
             <RecordForm
               mode="edit"
@@ -184,9 +175,7 @@ export default async function RecordDetailPage({
           </>
         ) : (
           <p className="sub-note">
-            You are signed in as a viewer, so contact details are masked and this
-            record cannot be changed. Sign in as an administrator to fix it. This
-            separation is the confidentiality control working as intended.
+            Viewers have masked contacts and read-only access.
           </p>
         )}
       </section>

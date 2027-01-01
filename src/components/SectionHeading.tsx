@@ -2,12 +2,12 @@ export default function SectionHeading({
   number,
   kicker,
   title,
-  easyWords,
+  subtitle,
 }: {
   number: string;
   kicker: string;
   title: string;
-  easyWords: string;
+  subtitle: string;
 }) {
   return (
     <div className="section-head">
@@ -15,10 +15,7 @@ export default function SectionHeading({
         Section {number} · {kicker}
       </p>
       <h1>{title}</h1>
-      <p className="easy-words">
-        <span className="easy-label">In easy words</span>
-        {easyWords}
-      </p>
+      <p className="subtitle">{subtitle}</p>
     </div>
   );
 }

@@ -18,21 +18,7 @@ export default async function AppLayout({
       </main>
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <p>
-            <strong>The Checked Register</strong> — Maria Ajmal, Data Administrator,
-            Ruman Residential Ltd, September–December 2026. PROM07 Computing Masters
-            Placement, University of Sunderland. Assessment deadline 8 January 2027.
-          </p>
-          <p>
-            <strong>Sample-data honesty note:</strong> every record in this system is
-            fictional dummy data (2,500 company records, 4,200 documents, 650 quality
-            entries), generated to model the records work described in the placement
-            logs. Names are invented, phone numbers use reserved fictional ranges,
-            emails use example domains, and locations are outward postcode districts
-            only — apart from a few deliberately flawed sample values that the
-            rules exist to flag. No real Ruman Residential Ltd data and no personal contact details
-            are included — using dummy data is itself evidence of confidentiality.
-          </p>
+          <p><strong>The Checked Register</strong> — Data Quality &amp; Records System. Sample data is fictional.</p>
         </div>
       </footer>
     </>

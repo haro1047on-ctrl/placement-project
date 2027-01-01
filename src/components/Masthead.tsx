@@ -12,10 +12,7 @@ const NAV = [
   { href: "/quality", no: "03", label: "Quality Queue" },
   { href: "/rules", no: "04", label: "Rules Register" },
   { href: "/atlas", no: "05", label: "Dataset Atlas" },
-  { href: "/journey", no: "06", label: "Journey & Evidence" },
-  { href: "/portfolio", no: "07", label: "Portfolio" },
-  { href: "/presentation", no: "08", label: "Presentation" },
-  { href: "/audit", no: "09", label: "Confidentiality & Audit" },
+  { href: "/audit", no: "06", label: "Confidentiality & Audit" },
 ];
 
 export default function Masthead({
@@ -50,7 +47,7 @@ export default function Masthead({
       <div className="masthead-inner">
         <div>
           <p className="masthead-eyebrow">
-            University of Sunderland · MSc Applied Data Science with Placement · PROM07
+            Data Quality & Records System
           </p>
           <p className="masthead-title">
             <Link href="/">

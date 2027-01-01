@@ -1,21 +1,9 @@
 /**
- * Validation rules R1–R8 for the Data Quality & Records System.
+ * Validation rules R1–R8. Runs on the server (authoritative) and can be
+ * imported by the client for instant feedback.
  *
- * These rules model the checking work described in the Sep–Dec 2026
- * placement logs: required-field checks, format checks, date logic,
- * duplicate detection, status consistency and the source-check process
- * control. The same module runs on the server (authoritative) and can be
- * imported by the client for instant feedback — the server always
- * re-validates, so a tampered client cannot bypass a rule.
- *
- * Quality score methodology (see computeMetrics):
- *   score = round(100 × (0.6 × cleanRatio + 0.4 × (1 − issueLoad)))
- *   cleanRatio = records passing R1–R7 / total records
- *   issueLoad  = min(1, Σ severity weights / (3 × total records))
- *                with weights high=3, medium=2, low=1 (R1–R7 issues only)
- * R8 (source-checked) is a process control, not a data defect, so it is
- * excluded from "clean" and from the score; it is reported separately.
- * Completeness = populated key fields / (key fields × total records).
+ * Quality score: round(100 × (0.6 × cleanRatio + 0.4 × (1 − issueLoad))),
+ * clean = passing R1–R7; R8 is a process control, tracked separately.
  */
 import type {
   CompanyRecord,
@@ -29,7 +17,6 @@ export interface RuleDefinition {
   id: string;
   name: string;
   why: string;
-  month: string;
 }
 
 export const RULES: RuleDefinition[] = [
@@ -37,49 +24,41 @@ export const RULES: RuleDefinition[] = [
     id: "R1",
     name: "Required fields present",
     why: "A record without a name, category, area, contact route, status, dates, owner or next action cannot be worked or followed up. Missing entries were the most common defect found when checking records against source.",
-    month: "September 2026",
   },
   {
     id: "R2",
     name: "Email address format",
     why: "Malformed emails (missing @, spaces, no domain) bounce and break follow-up. Format is checked at entry so the error is caught while the source document is still to hand.",
-    month: "September 2026",
   },
   {
     id: "R3",
     name: "Phone number format",
     why: "Phone numbers must be dialable UK numbers. Consistent formatting also makes duplicate detection by phone reliable.",
-    month: "October 2026",
   },
   {
     id: "R4",
     name: "Postcode district format",
     why: "Only the outward postcode district (e.g. SR1, NE4) is stored — enough to sort and filter by area without holding a full address. A full postcode or a malformed district is flagged for correction and confidentiality.",
-    month: "October 2026",
   },
   {
     id: "R5",
     name: "Date logic",
-    why: "A record cannot be updated before it was received, and dates must fall inside the placement record window. Impossible dates usually mean a typing error that would corrupt month-by-month reporting.",
-    month: "October 2026",
+    why: "A record cannot be updated before it was received, and dates must fall inside the record window. Impossible dates usually mean a typing error that would corrupt month-by-month reporting.",
   },
   {
     id: "R6",
     name: "Duplicate detection",
     why: "The same contact entered twice (same email or phone, or a near-identical name in the same area) splits the history and causes double work. Possible duplicates are flagged for a human decision, never auto-deleted.",
-    month: "November 2026",
   },
   {
     id: "R7",
     name: "Status / next-action consistency",
     why: "Status and next action must agree: a closed record should not still say 'chase documents', and an open record must always have a next step. Inconsistency is how records get lost.",
-    month: "November 2026",
   },
   {
     id: "R8",
     name: "Source-checked (process control)",
     why: "Every record should be checked against its source document before it is relied on. This is a process control rather than a data defect, so it is tracked separately from the quality score.",
-    month: "December 2026",
   },
 ];
 
@@ -107,7 +86,7 @@ export const KEY_FIELDS: (keyof CompanyRecord)[] = [
   "confidentiality",
 ];
 
-/** Sensible date window: the placement period plus a follow-up margin. */
+/** Accepted date window. */
 export const DATE_WINDOW = { from: "2026-01-01", to: "2027-06-30" };
 
 export const OPEN_STATUSES = [

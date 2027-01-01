@@ -8,10 +8,7 @@ const SECTIONS = [
   { no: "03", href: "/quality", title: "Quality Queue", desc: "Every open issue, worst first, with a fix link for each." },
   { no: "04", href: "/rules", title: "Rules Register", desc: "Rules R1–R8 in plain English, with live pass and fail counts." },
   { no: "05", href: "/atlas", title: "Dataset Atlas", desc: "Three linked datasets, a data dictionary and full data browser." },
-  { no: "06", href: "/journey", title: "Journey & Evidence", desc: "September to December: problem, action, result — and nine learnings mapped." },
-  { no: "07", href: "/portfolio", title: "Portfolio", desc: "Appendices A–I against learning outcomes and personal skills, honestly labelled." },
-  { no: "08", href: "/presentation", title: "Presentation", desc: "The 10-minute guided video route, word for word." },
-  { no: "09", href: "/audit", title: "Confidentiality & Audit", desc: "Masked contacts, roles, and proof of who changed what." },
+  { no: "06", href: "/audit", title: "Confidentiality & Audit", desc: "Masked contacts, roles and the audit trail." },
 ];
 
 function Breakdown({
@@ -70,24 +67,6 @@ export default async function OverviewPage() {
         <h1 id="hero-heading">
           Reliable records. <em>Ready for analysis.</em>
         </h1>
-        <div className="byline">
-          <span>
-            <span className="b-label">Prepared by</span>
-            <strong>Maria Ajmal</strong>
-          </span>
-          <span>
-            <span className="b-label">Placement role</span>
-            Data Administrator, Ruman Residential Ltd
-          </span>
-          <span>
-            <span className="b-label">Placement period</span>
-            September – December 2026
-          </span>
-          <span>
-            <span className="b-label">Assessment</span>
-            PROM07 · MSc Applied Data Science with Placement
-          </span>
-        </div>
 
         <div className="hero-grid">
           <div className="score-block">
@@ -96,24 +75,13 @@ export default async function OverviewPage() {
               <span className="score-unit"> / 100</span>
             </div>
             <p className="score-caption">
-              <strong>The quality score</strong> for {fmtNum(m.totalRecords)} company
-              records, checked against rules R1–R8. Completeness stands at{" "}
-              <strong>{fmtPct(m.completeness)}</strong>. A record counts as clean when it passes the data rules R1–R7;
-              the source-check (R8) is tracked separately as a process control.
-            </p>
-            <p className="easy-words" style={{ marginTop: "1.4rem" }}>
-              <span className="easy-label">In easy words</span>
-              Most records are good. The system finds the ones that are not — missing
-              emails, duplicates, records nobody has checked — and puts them in a
-              queue so they get fixed, worst first.
+              Quality score for {fmtNum(m.totalRecords)} records checked against
+              rules R1–R8. Completeness: <strong>{fmtPct(m.completeness)}</strong>.
             </p>
             <div className="btn-row" style={{ marginTop: "1.6rem" }}>
               <Link className="btn" href="/quality">Work the Quality Queue</Link>
               <Link className="btn secondary" href="/records?quality=attention">
                 See records needing attention
-              </Link>
-              <Link className="btn secondary" href="/presentation">
-                Start the 10-minute presentation
               </Link>
             </div>
           </div>
@@ -169,33 +137,10 @@ export default async function OverviewPage() {
         ))}
       </nav>
 
-      <section className="method-note" aria-labelledby="method-heading">
-        <h3 id="method-heading">Methodology note</h3>
-        <div>
-          <p>
-            <strong>What “clean” means.</strong> A record is clean when it passes
-            rules R1–R7 in the <Link href="/rules">Rules Register</Link> — required
-            fields present, valid email, phone and postcode-district formats, logical
-            dates, no duplicate, and status and next action in agreement. Rule R8,
-            checked against source, is a process control tracked separately.
-          </p>
-          <p>
-            <strong>How the score is worked out.</strong> Quality score = 100 ×
-            (0.6 × share of records passing R1–R7 + 0.4 × (1 − severity-weighted
-            issue load)), with high issues weighted 3, medium 2 and low 1.
-            Completeness is populated key fields divided by expected key fields.
-            Both are live counts from the data, not estimates — fix a record and
-            the numbers move.
-          </p>
-          <p>
-            <strong>Dummy-data honesty.</strong> All 2,500 records, 4,200 documents
-            and 650 quality entries are fictional, generated to model the kind of
-            records work described in the placement logs. A deliberate share carry
-            quality issues so the checking tools have real work to do. No real
-            Ruman Residential Ltd data is included.
-          </p>
-        </div>
-      </section>
+      <p className="sub-note" style={{ marginTop: "2rem" }}>
+        A record is clean when it passes rules R1–R7; R8 (source-checked) is
+        tracked separately. Sample data is fictional.
+      </p>
     </>
   );
 }

@@ -12,10 +12,10 @@ export default async function AuditPage() {
   return (
     <>
       <SectionHeading
-        number="09"
+        number="06"
         kicker="Confidentiality & Audit"
         title="Who sees what — and proof"
-        easyWords="Contact details are masked for viewers, only administrators can change records, and every change is written down here. Confidentiality is not a promise in this system; it is a mechanism you can inspect."
+        subtitle="Masked contacts for viewers; every change audited."
       />
 
       <div className="breakdown-grid" style={{ marginTop: 0 }}>
@@ -59,14 +59,12 @@ export default async function AuditPage() {
 
       <h2 className="sub-head">Audit trail</h2>
       <p className="sub-note">
-        The most recent {fmtNum(Math.min(entries.length, 100))} recorded actions,
-        newest first. If it changed data, it is written here.
+        Most recent {fmtNum(Math.min(entries.length, 100))} actions, newest first.
       </p>
       {entries.length === 0 ? (
         <div className="state-box">
           <strong>No audit entries yet</strong>
-          Actions such as sign-ins, record fixes, imports, exports and resets will
-          appear here as they happen.
+          Sign-ins, fixes, imports, exports and resets will appear here.
         </div>
       ) : (
         <div className="table-scroll">
@@ -95,11 +93,10 @@ export default async function AuditPage() {
         </div>
       )}
 
-      <h2 className="sub-head">Reset the demonstration</h2>
+      <h2 className="sub-head">Reset sample data</h2>
       <p className="sub-note">
-        Restore the original fictional dataset — 2,500 records, 4,200 documents,
-        650 quality entries — before recording the presentation or handing the
-        system to an assessor.
+        Restore the original sample dataset (2,500 records, 4,200 documents,
+        650 quality entries).
       </p>
       {isAdmin ? (
         <ResetDemo />

@@ -572,7 +572,7 @@ export async function listLog(query: {
 
 export interface RuleWithCounts {
   id: string; name: string; title: string; why: string; description: string;
-  month: string; pass: number; fail: number; total: number;
+  pass: number; fail: number; total: number;
 }
 
 export async function getRules(): Promise<RuleWithCounts[]> {
@@ -585,7 +585,7 @@ export async function getRules(): Promise<RuleWithCounts[]> {
     }
     return {
       id: rule.id, name: rule.name, title: rule.name, why: rule.why,
-      description: rule.why, month: rule.month,
+      description: rule.why,
       pass: state.records.length - fail, fail, total: state.records.length,
     };
   });

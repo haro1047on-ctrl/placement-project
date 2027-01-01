@@ -75,7 +75,7 @@ export default async function AtlasPage({
       title: "Company Records",
       count: atlasCount("totalRecords", m.totalRecords),
       detail:
-        "One row per contact: who they are, how to reach them, where the record stands, and whether it has been checked against source. This is the register everything else supports.",
+        "One row per contact record.",
       key: "records" as DatasetKey,
     },
     {
@@ -83,7 +83,7 @@ export default async function AtlasPage({
       title: "Documents Register",
       count: atlasCount("totalDocuments", m.totalDocuments),
       detail:
-        "One row per filed document, linked back to its company record. This is the evidence — the source each record was checked against.",
+        "One row per filed document, linked to its record.",
       key: "documents" as DatasetKey,
     },
     {
@@ -91,7 +91,7 @@ export default async function AtlasPage({
       title: "Quality & Change Log",
       count: atlasCount("totalLogEntries", m.totalLogEntries),
       detail:
-        "One row per issue found or change made, with the rule that raised it, its severity, and what was done. This is the memory of the checking process.",
+        "One row per issue or change, with rule and severity.",
       key: "log" as DatasetKey,
     },
   ];
@@ -111,8 +111,8 @@ export default async function AtlasPage({
       <SectionHeading
         number="05"
         kicker="Dataset Atlas"
-        title="Three datasets, one story"
-        easyWords="Records say who. Documents prove it. The quality log remembers every problem found and fixed. This page catalogues all three, explains every field in easy words, and lets you browse and export the full data."
+        title="Dataset Atlas"
+        subtitle="Three linked datasets: catalogue, dictionary, browser and exports."
       />
 
       <div className="dataset-catalogue">
@@ -139,10 +139,7 @@ export default async function AtlasPage({
         ))}
       </div>
 
-      <h2 className="sub-head">Relationships and lineage</h2>
-      <p className="sub-note">
-        How the three datasets join together, and where each row comes from.
-      </p>
+      <h2 className="sub-head">Relationships</h2>
       <div className="lineage">
         <div className="flow" aria-label="Data flow">
           <span className="node">Source document arrives</span>
@@ -156,37 +153,22 @@ export default async function AtlasPage({
           <span className="node">Clean export, ready for analysis</span>
         </div>
         <p>
-          <strong>Documents → Records:</strong> each document carries the{" "}
-          <span className="mono">recordId</span> it belongs to, and each record
-          carries a <span className="mono">documentRef</span> back. A record with no
-          linked document has no filed evidence to check against.
-        </p>
-        <p>
-          <strong>Quality Log → Records:</strong> each log entry carries the{" "}
-          <span className="mono">recordId</span> and the <span className="mono">ruleId</span>{" "}
-          (R1–R8) that raised it, so any record can show its full checking history.
-        </p>
-        <p>
-          <strong>Lineage:</strong> in this demonstration all three datasets are
-          deterministic fictional sample data, generated to model the placement
-          work — the same dataset on every install, with a deliberate share of
-          quality issues so the checks have real work to do. In the workplace, the
-          lineage was: source document → data entry → source-check → filed record.
+          Documents and quality-log entries link to records by{" "}
+          <span className="mono">recordId</span>; log entries also carry the{" "}
+          <span className="mono">ruleId</span> (R1–R8) that raised them.
         </p>
       </div>
 
       <h2 className="sub-head">Browse the data</h2>
       <p className="sub-note">
-        Every row of every dataset, searchable and paged with exact counts.
-        {session.role === "viewer" && " Contact details are masked for viewers."}
+        Searchable, paged, exact counts.
+        {session.role === "viewer" && " Contacts are masked for viewers."}
       </p>
       <AtlasBrowser initialDataset={initialDataset} role={session.role} />
 
       <h2 className="sub-head">Per-field quality profile</h2>
       <p className="sub-note">
-        The weakest fields first — where information is most often missing.{" "}
-        {scannedNote} A field at 100% is always present; anything lower is a place
-        the process leaks.
+        Weakest fields first. {scannedNote}
       </p>
       {weakest.length === 0 ? (
         <div className="state-box">
@@ -228,8 +210,7 @@ export default async function AtlasPage({
 
       <h2 className="sub-head">Data dictionary</h2>
       <p className="sub-note">
-        Every field, explained in easy words, with an example. If a field cannot be
-        explained simply, it should not be in the dataset.
+        Every field, with an example.
       </p>
       <div className="table-scroll">
         <table className="ledger">
@@ -254,24 +235,9 @@ export default async function AtlasPage({
         </table>
       </div>
 
-      <section className="method-note" aria-labelledby="atlas-method">
-        <h3 id="atlas-method">Methodology note</h3>
-        <div>
-          <p>
-            <strong>Clean definition.</strong> The clean-only export contains records
-            passing rules R1–R7 (R8, source-checked, is tracked separately). It is
-            the subset
-            that is ready for analysis without further cleaning.
-          </p>
-          <p>
-            <strong>Dummy-data honesty.</strong> Names are invented, phone numbers
-            use reserved fictional ranges (07700 900xxx / 020 7946 xxxx), emails use
-            example domains, and outward postcode districts only, apart from a few deliberately flawed sample values the rules flag. Export
-            files carry the same fictional data — they are safe to share as
-            assessment evidence.
-          </p>
-        </div>
-      </section>
+      <p className="sub-note" style={{ marginTop: "1.6rem" }}>
+        Clean-only export = records passing R1–R7. Sample data is fictional.
+      </p>
     </>
   );
 }

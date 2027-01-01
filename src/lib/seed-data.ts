@@ -1,7 +1,7 @@
 /**
  * Deterministic fictional seed dataset for the Data Quality & Records System.
  *
- * ALL DATA HERE IS INVENTED dummy data for demonstration/assessment use:
+ * ALL DATA HERE IS INVENTED sample data:
  *  - names are fictional combinations from the pools below;
  *  - phone numbers use only Ofcom-reserved fictional ranges
  *    (07700 900xxx mobiles and 020 7946 xxxx landlines);
@@ -142,7 +142,7 @@ const FIRST_NAMES = [
   "Jonathan", "Anna", "Stephen", "Brenda", "Larry", "Pamela", "Justin", "Emma",
   "Scott", "Nicole", "Frank", "Helen", "Brandon", "Samantha", "Benjamin", "Katherine",
   "Samuel", "Christine", "Gregory", "Debra", "Alexander", "Rachel", "Patrick", "Carolyn",
-  "Jack", "Janet", "Dennis", "Maria", "Jerry", "Olivia", "Tyler", "Heather",
+  "Jack", "Janet", "Dennis", "Marta", "Jerry", "Olivia", "Tyler", "Heather",
   "Aaron", "Diane", "Jose", "Julie", "Nathan", "Joyce", "Adam", "Victoria",
   "Henry", "Kelly", "Douglas", "Christina", "Zachary", "Lauren", "Kyle", "Joan",
   "Noah", "Evelyn", "Ethan", "Judith", "Jeremy", "Megan", "Harold", "Andrea",
@@ -291,9 +291,9 @@ const SOURCE_CHANNELS: readonly (readonly [string, number])[] = [
   ["Walk-in", 6], ["Referral", 4],
 ];
 
-/** Fictional staff initials (plus the placement student, named openly). */
+/** Fictional staff initials. */
 const STAFF: readonly (readonly [string, number])[] = [
-  ["M. Ajmal", 46], ["J. Patterson", 14], ["S. Whitfield", 12],
+  ["A. Rahman", 46], ["J. Patterson", 14], ["S. Whitfield", 12],
   ["D. Osei", 10], ["K. Brennan", 8], ["L. Hussain", 6], ["T. Murphy", 4],
 ];
 
@@ -783,7 +783,7 @@ export function generateDataset(): {
       fieldAffected: flaw.fieldAffected,
       severity: flaw.severity,
       detectedDate: iso(detected),
-      detectedBy: weighted(rng, [["M. Ajmal", 52], ["Validation check", 22], ["J. Patterson", 10], ["S. Whitfield", 9], ["D. Osei", 7]] as const),
+      detectedBy: weighted(rng, [["A. Rahman", 52], ["Validation check", 22], ["J. Patterson", 10], ["S. Whitfield", 9], ["D. Osei", 7]] as const),
       ruleId: flaw.ruleId,
       status: inProgress ? "In progress" : "Open",
       resolvedDate: "",
@@ -836,7 +836,7 @@ export function generateDataset(): {
       fieldAffected,
       severity,
       detectedDate: iso(detected),
-      detectedBy: weighted(rng, [["M. Ajmal", 58], ["Validation check", 18], ["J. Patterson", 9], ["S. Whitfield", 8], ["D. Osei", 7]] as const),
+      detectedBy: weighted(rng, [["A. Rahman", 58], ["Validation check", 18], ["J. Patterson", 9], ["S. Whitfield", 8], ["D. Osei", 7]] as const),
       ruleId,
       status: entryType === "Updated" && rng() < 0.7 ? "Completed" : "Resolved",
       resolvedDate: iso(resolved),

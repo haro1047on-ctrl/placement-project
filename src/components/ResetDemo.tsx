@@ -21,7 +21,7 @@ export default function ResetDemo() {
       }
       setMessage({
         ok: true,
-        text: "Demo data reset. The register is back to the original 2,500 / 4,200 / 650 fictional dataset, ready to record.",
+        text: "Sample data reset to the original 2,500 / 4,200 / 650 dataset.",
       });
       setConfirming(false);
       router.refresh();
@@ -46,9 +46,8 @@ export default function ResetDemo() {
       ) : (
         <div className="notice is-error" role="alertdialog" aria-label="Confirm reset">
           <p>
-            <strong>Are you sure?</strong> This discards every change made in this
-            demo — added records, fixes, imports — and restores the original
-            fictional dataset. It cannot be undone.
+            <strong>Are you sure?</strong> This discards all changes and restores
+            the original sample dataset. It cannot be undone.
           </p>
           <div className="btn-row" style={{ marginTop: "0.8rem" }}>
             <button type="button" className="btn danger" disabled={busy} onClick={() => void reset()}>

@@ -31,7 +31,7 @@ export default async function RecordsPage({
         number="02"
         kicker="Company Records"
         title="The Records Register"
-        easyWords="All 2,500 fictional company records in one list. Search them, filter them, sort them — and use the saved views to jump straight to the records that need fixing. Counts are always exact."
+        subtitle="Search, filter and sort all 2,500 records."
       />
       <RecordsTable
         initial={initial}

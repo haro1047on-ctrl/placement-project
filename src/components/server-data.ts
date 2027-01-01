@@ -165,7 +165,6 @@ export interface RuleCount {
   title?: string;
   description?: string;
   why?: string;
-  month?: string;
 }
 
 export async function rules(): Promise<RuleCount[]> {
@@ -181,7 +180,6 @@ export async function rules(): Promise<RuleCount[]> {
       title: typeof (r.title ?? r.name) === "string" ? String(r.title ?? r.name) : undefined,
       description: typeof (r.description ?? r.rule) === "string" ? String(r.description ?? r.rule) : undefined,
       why: typeof (r.why ?? r.rationale) === "string" ? String(r.why ?? r.rationale) : undefined,
-      month: typeof r.month === "string" ? r.month : undefined,
     })).filter((r) => r.id);
   } catch {
     return [];

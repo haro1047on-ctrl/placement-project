@@ -18,7 +18,7 @@ const sans = Archivo({
 export const metadata: Metadata = {
   title: "The Checked Register — Data Quality & Records System",
   description:
-    "Maria Ajmal's PROM07 placement portfolio system: reliable records, checked against source and ready for analysis. Fictional sample data only.",
+    "Reliable records, checked against source and ready for analysis. Fictional sample data.",
 };
 
 export default function RootLayout({
