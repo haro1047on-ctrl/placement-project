@@ -172,7 +172,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .proof-head .proof-title { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
 .proof-head .proof-ref { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
 .proof-row {
-  display: grid; grid-template-columns: 7.5rem minmax(10rem, 1fr) minmax(0, 11rem); gap: 0.8rem;
+  display: grid; grid-template-columns: 7rem minmax(7.5rem, 1fr) minmax(0, 9.5rem); gap: 0.8rem;
   padding: 0.55rem 0; border-bottom: 1px solid var(--line); align-items: baseline;
 }
 .proof-row .p-label { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
